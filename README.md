@@ -4,7 +4,11 @@ Watershed is a water safety monitoring platform that lets you click anywhere on 
 
 Built at RocketHacks 2026 by Ashesh Bhattarai, University of Toledo.
 
-**Demo video:** DEMO_VIDEO_HERE
+
+
+https://github.com/user-attachments/assets/b37a620f-cb47-4585-a45d-6cfa3617f032
+
+
 
 > The hosted demo has been retired. Run it locally in about two minutes (see Running Locally below).
 
