@@ -1,10 +1,12 @@
 # Watershed — Water Safety AI
 
-Watershed is a water safety monitoring platform that lets you click anywhere on a map and get an instant AI-generated risk report for that location. It pulls real data from government sources, analyzes it with Claude AI, and explains the results in plain English that anyone can understand.
+Watershed is a water safety monitoring platform that lets you click anywhere on a map and get an instant AI-generated risk report for that location. It pulls real data from government sources, analyzes it with a large language model, and explains the results in plain English that anyone can understand.
 
 Built at RocketHacks 2026 by Ashesh Bhattarai, University of Toledo.
 
-Live demo: https://watershed-production-c55a.up.railway.app
+**Demo video:** DEMO_VIDEO_HERE
+
+> The hosted demo has been retired. Run it locally in about two minutes (see Running Locally below).
 
 ---
 
@@ -18,7 +20,7 @@ Watershed connects it.
 
 ## How It Works
 
-You search for any location. Watershed pulls data from three real government sources at the same time, feeds everything to Claude AI, and generates a risk report in about 15 seconds.
+You search for any location. Watershed pulls data from three real government sources at the same time, feeds everything to an LLM, and generates a risk report in about 15 seconds.
 
 The three data sources are:
 
@@ -28,7 +30,7 @@ EPA ATTAINS — state water quality assessments that classify whether waterways 
 
 EPA ECHO — records of every industrial facility in the US, including their Clean Water Act violations and permit status.
 
-Claude AI from Anthropic takes all of this data and writes a plain-English report explaining the risk level, what the main threats are, which facilities are causing problems, and what actions should be taken.
+The LLM (gpt-oss-120b, served by Groq) takes all of this data and writes a plain-English report explaining the risk level, what the main threats are, which facilities are causing problems, and what actions should be taken.
 
 ---
 
@@ -61,9 +63,8 @@ Potomac River, Virginia — LOW 37/100. Clean water, no industrial threats detec
 Backend: Python, FastAPI
 Frontend: HTML, CSS, JavaScript
 Map: Mapbox GL satellite imagery
-AI: Claude Opus from Anthropic
+AI: gpt-oss-120b via the Groq API (originally built on Claude Opus during the hackathon)
 Email: EmailJS
-Deployment: Railway
 Data: USGS Water Services API, EPA ATTAINS API, EPA ECHO API, US Census Geocoder
 
 ---
@@ -77,13 +78,11 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Create a .env file with these keys:
+Create a .env file with these keys (both have free tiers):
 ```
-ANTHROPIC_API_KEY=your_key
-MAPBOX_TOKEN=your_token
-GROQ_API_KEY=your_key
-GEMINI_API_KEY=your_key
-NASA_TOKEN=placeholder
+GROQ_API_KEY=your_key        # free at console.groq.com
+MAPBOX_TOKEN=your_token      # free at mapbox.com
+GROQ_MODEL=openai/gpt-oss-120b   # optional, any Groq chat model works
 ```
 
 Then run:

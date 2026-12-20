@@ -1,11 +1,12 @@
-import anthropic
 import os
 import json
 from dotenv import load_dotenv
+from groq import Groq
 
 load_dotenv()
 
-client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 
 def _score_to_risk(score: int) -> str:
     if score >= 80: return "CRITICAL"
@@ -53,15 +54,18 @@ Respond with ONLY this JSON, no other text:
   "confidence_note": "one sentence on data confidence"
 }}"""
 
-    message = client.messages.create(
-        model="claude-opus-4-6",
+    response = client.chat.completions.create(
+        model=MODEL,
         max_tokens=1024,
-        messages=[{"role": "user", "content": prompt}]
+        response_format={"type": "json_object"},
+        messages=[{"role": "user", "content": prompt}],
     )
 
-    text = message.content[0].text.strip()
+    text = response.choices[0].message.content.strip()
     if text.startswith("```"):
         text = text.split("```")[1]
         if text.startswith("json"):
             text = text[4:]
-    return json.loads(text.strip())
+    report = json.loads(text.strip())
+    report["risk_level"] = risk_level
+    return report
